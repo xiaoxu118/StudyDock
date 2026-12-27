@@ -1,0 +1,128 @@
+html,
+body {
+  background: transparent;
+}
+body {
+  overflow: hidden;
+}
+#bubbleRoot {
+  width: 100vw;
+  height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ---------- tray running bubble ---------- */
+.tray-rest-card {
+  width: 286px;
+  box-sizing: border-box;
+  border-radius: 22px;
+  border: 1.5px solid var(--line-strong);
+  background: #FFFDF8;
+  box-shadow: 0 18px 40px -16px rgba(94, 73, 45, 0.4), 0 4px 0 rgba(120, 96, 62, 0.12);
+  padding: 14px 15px 13px;
+  animation: bubbleIn 0.24s ease;
+}
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tray-rest-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tray-rest-logo {
+  width: 36px;
+  height: 36px;
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tray-rest-logo .logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.tray-rest-logo::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 14px;
+  background: rgba(62, 155, 130, 0.18);
+  animation: pulse 2.2s ease-out infinite;
+  z-index: 0;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.tray-rest-top strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  color: #3A342C;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+.tray-rest-actions {
+  margin-top: 0;
+  display: flex;
+  gap: 7px;
+}
+.tray-rest-actions .btn {
+  height: 32px;
+  font-size: 12px;
+  padding: 0 13px;
+  border-radius: 12px;
+}
+
+/* ---------- saved toast near tray ---------- */
+.saved-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px 0 12px;
+  border-radius: 13px;
+  background: #4A4238;
+  color: #F4F6F3;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 26px -8px rgba(61, 45, 28, 0.5), 0 2px 0 rgba(0, 0, 0, 0.14);
+  white-space: nowrap;
+  animation: bubbleIn 0.2s ease;
+  cursor: pointer;
+}
+.saved-pill svg {
+  width: 14px;
+  height: 14px;
+  color: #9FE2CE;
+  flex: none;
+}

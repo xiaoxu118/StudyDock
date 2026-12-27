@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小待办 · 可爱中文字体方案对比</title>
+<style>
+@font-face{font-family:"ZCOOL KuaiLe";src:url("zcool-kuaile.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"ZCOOL QingKe HuangYou";src:url("zcool-huangyou.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"ChillRound";src:url("chillround.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Smiley Sans";src:url("smiley-sans.woff2") format("woff2");font-display:swap}
+
+:root{
+  --ink:#3D3A35; --ink-2:#5E574E; --muted:#958B7E; --faint:#B4A999;
+  --line:#EFE2CE; --line-strong:#E2D1B8;
+  --paper:#FFFDF8; --paper-2:#FBF6EC; --paper-3:#F5ECDD;
+  --mint:#3E9B82; --mint-deep:#2E7F69; --mint-soft:#DDF2EA; --mint-softer:#EEF9F4;
+  --peach:#F2A26B; --peach-soft:#FFE9D8;
+  --yellow:#F4C76B; --yellow-soft:#FFF3D6;
+  --rose:#E98A8F; --rose-soft:#FDE7E7;
+  --sky:#84BEE3; --sky-soft:#E3F3FC;
+  --lilac:#AD99DD;
+  --body:"ChillRound","Microsoft YaHei UI","PingFang SC",sans-serif;
+  --display:"ZCOOL KuaiLe","ChillRound","Microsoft YaHei UI",sans-serif;
+  --mono:"Cascadia Code","Consolas",monospace;
+  --shadow:0 18px 44px -20px rgba(94,73,45,.32),0 3px 0 rgba(120,96,62,.06),0 0 0 1.5px rgba(94,73,45,.1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:#F5EDE0;background-image:radial-gradient(circle at 8% 4%,#FFF9EE,transparent 36%),radial-gradient(circle at 94% 12%,#FFE9D6,transparent 34%),radial-gradient(circle at 86% 92%,#DDF2EA,transparent 38%),radial-gradient(rgba(120,96,62,.11) 1.3px,transparent 1.4px);background-size:auto,auto,auto,24px 24px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:34px 28px 60px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;background:var(--mint-soft);color:var(--mint-deep);font-size:12px;font-weight:600;border:1.5px solid #BFE4D7}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block}
+h1{margin:12px 0 0;font-family:var(--display);font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.02em;color:#3A342C}
+h1 em{font-style:normal;color:var(--mint-deep);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:8px;border-radius:8px;background:var(--yellow-soft);z-index:-1}
+.hero p{margin:10px 0 0;max-width:720px;color:var(--ink-2);font-size:14px}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.pill b{font-weight:700;color:var(--mint-deep)}
+
+.verdict{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 20px;border-radius:20px;background:var(--paper);border:1.5px solid var(--line);box-shadow:0 3px 0 rgba(120,96,62,.08);margin-bottom:22px}
+.verdict .badge{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border-radius:12px;background:var(--mint);color:#fff;font-family:var(--display);font-size:17px;letter-spacing:.03em;box-shadow:0 3px 0 var(--mint-deep)}
+.verdict-text{flex:1;min-width:260px;font-size:13px;color:var(--ink-2);line-height:1.8}
+.verdict-text b{color:var(--ink);font-weight:700}
+.verdict-text .hl{color:var(--mint-deep);font-weight:700}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:1060px){.grid{grid-template-columns:1fr}}
+.scheme{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;box-shadow:0 3px 0 rgba(120,96,62,.08),0 20px 44px -30px rgba(94,73,45,.35);padding:18px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.scheme.rec{border-color:#BFE4D7;box-shadow:0 0 0 2px rgba(62,155,130,.18),0 3px 0 rgba(62,155,130,.22),0 22px 48px -30px rgba(46,127,105,.4)}
+.scheme::after{content:"";position:absolute;right:-38px;top:-38px;width:120px;height:120px;border-radius:50%;background:var(--scheme-tint,var(--mint-soft));opacity:.55;pointer-events:none}
+.scheme-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.scheme-id{display:flex;align-items:center;gap:10px}
+.scheme-letter{width:40px;height:40px;border-radius:13px;background:var(--scheme-tint,var(--mint-soft));color:var(--scheme-accent,var(--mint-deep));display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;border:1.5px solid rgba(94,73,45,.08)}
+.scheme h2{margin:0;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.3;color:#3A342C;letter-spacing:.02em}
+.scheme .sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.rec-pill{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;background:var(--yellow-soft);border:1.5px solid #F1D9A2;color:#8A611A;font-size:11.5px;font-weight:700;white-space:nowrap;flex:none}
+.scheme-meta{display:grid;grid-template-columns:1fr;gap:5px;font-size:12px;background:var(--paper-2);border:1.5px dashed var(--line-strong);border-radius:14px;padding:10px 12px;position:relative;z-index:1}
+.scheme-meta div{display:flex;gap:8px;line-height:1.65}
+.scheme-meta dt{flex:none;width:64px;color:var(--muted)}
+.scheme-meta dd{margin:0;color:var(--ink-2)}
+.scheme-meta dd b{color:var(--ink);font-weight:700}
+.tagline{display:flex;gap:6px;flex-wrap:wrap}
+.tagline span{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:8px;background:var(--paper-3);font-size:11px;color:var(--ink-2);font-weight:600}
+.scheme-note{margin:0;font-size:12px;color:var(--ink-2);line-height:1.75;position:relative;z-index:1}
+.scheme-note b{font-weight:700;color:var(--ink)}
+.scheme-note .pro{color:var(--mint-deep);font-weight:700}
+.scheme-note .con{color:#B4594B;font-weight:700}
+
+/* ---------- 统一的迷你小窗界面（同一组文案） ---------- */
+.mini-wrap{display:flex;justify-content:center;padding:6px 0 2px;position:relative;z-index:1}
+.mini{width:100%;max-width:430px;background:#FFFDF8;border-radius:20px;border:1.5px solid var(--line-strong);box-shadow:0 12px 26px -18px rgba(94,73,45,.4),0 3px 0 rgba(120,96,62,.1);overflow:hidden;font-family:var(--s-body);color:var(--ink)}
+.mini .d{font-family:var(--s-display);font-weight:var(--s-display-weight,400)}
+.mini-title{height:38px;display:flex;align-items:center;gap:7px;padding:0 10px 0 11px;background:#FFF8EC;border-bottom:1.5px solid var(--line)}
+.mini-logo{width:22px;height:22px;border-radius:8px;background:var(--s-accent,var(--mint));display:inline-flex;align-items:center;justify-content:center;flex:none}
+.mini-logo svg{width:16px;height:16px}
+.mini-name{font-size:14px;letter-spacing:.02em;color:#3A342C}
+.mini-name small{font-family:var(--s-body);font-size:10px;color:var(--muted);margin-left:5px;letter-spacing:0}
+.mini-quick{margin-left:auto;height:24px;padding:0 8px;border-radius:9px;background:var(--mint-soft);color:var(--mint-deep);font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:3px}
+.mini-dots{display:flex;gap:4px;margin-left:6px}
+.mini-dots i{width:9px;height:9px;border-radius:50%;background:#F0D9BE;display:block}
+.mini-dots i:last-child{background:#F4B4A8}
+.mini-body{padding:10px 11px 11px;background:#FBF6EC}
+.mini-top{display:flex;gap:5px;align-items:center;margin-bottom:7px}
+.mini-tabs{flex:1;display:flex;gap:3px;background:#F1E7D6;padding:3px;border-radius:11px;height:30px}
+.mini-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:8px;font-size:11px;color:#6E6559;font-family:var(--s-body)}
+.mini-tab.on{background:#FFFDF8;color:var(--s-accent-text,var(--mint-deep));font-weight:700;box-shadow:0 1.5px 0 rgba(120,96,62,.12)}
+.mini-tab b{font-size:9.5px;opacity:.7;font-weight:600}
+.mini-ico{width:28px;height:28px;border-radius:9px;background:#FFFDF8;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:#7B7163;flex:none}
+.mini-ico svg{width:14px;height:14px}
+.mini-searchrow{display:flex;gap:5px;margin-bottom:7px}
+.mini-search{flex:1;height:30px;border-radius:10px;background:#FFFDF8;border:1.5px solid var(--line);display:flex;align-items:center;gap:5px;padding:0 9px;font-size:11px;color:#A59B8D}
+.mini-search svg{width:13px;height:13px;color:#9C9284;flex:none}
+.mini-new{height:30px;padding:0 10px;border-radius:10px;background:var(--s-accent,var(--mint));color:#fff;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:3px;box-shadow:0 2.5px 0 var(--s-accent-shadow,var(--mint-deep))}
+.mini-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.mini-tag{height:22px;padding:0 8px;border-radius:8px;background:#FFFDF8;border:1.5px solid var(--line);font-size:10px;color:#6E6559;display:inline-flex;align-items:center;gap:4px}
+.mini-tag i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.mini-tag.on{background:var(--sky-soft);border-color:#C4E2F4;color:#40789C;font-weight:700}
+.mini-sect{font-size:9.5px;font-weight:700;color:#A2988A;letter-spacing:.08em;margin:5px 2px 4px;display:flex;align-items:center;gap:4px}
+.mini-sect svg{width:11px;height:11px;flex:none}
+.mini-pin svg{width:12px;height:12px;display:block}
+.mini svg{overflow:visible}
+.mini-card{display:flex;gap:7px;padding:8px 8px 7px;border-radius:13px;background:#FFFDF8;border:1.5px solid var(--line);margin-bottom:5px}
+.mini-card.sel{border-color:#BFE4D7;background:#FFFEFB;box-shadow:0 2px 0 rgba(62,155,130,.16)}
+.mini-check{width:17px;height:17px;border-radius:6px;border:1.8px solid #D9C8AE;background:#fff;flex:none;margin-top:2px;display:inline-flex;align-items:center;justify-content:center}
+.mini-check.on{background:var(--s-accent,var(--mint));border-color:var(--s-accent,var(--mint))}
+.mini-check svg{width:10px;height:10px;color:#fff}
+.mini-cmain{flex:1;min-width:0}
+.mini-ctop{display:flex;align-items:center;gap:5px}
+.mini-title-t{font-size:13.5px;line-height:1.4;color:#3A342C;letter-spacing:.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-pin{width:12px;height:12px;color:#E29A3E;flex:none}
+.mini-ex{font-size:10.5px;color:#8D8375;margin-top:2px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-meta{display:flex;align-items:center;gap:4px;margin-top:5px}
+.mini-chip{height:18px;padding:0 6px;border-radius:6px;background:#F1E7D6;font-size:9.5px;color:#7A6F60;display:inline-flex;align-items:center;gap:3px;font-weight:600}
+.mini-chip.date{background:var(--mint-soft);color:var(--mint-deep)}
+.mini-chip.date svg{width:10px;height:10px}
+.mini-chip.tag{background:#FFE9D8;color:#9A5B2C}
+.mini-chip.tag.b{background:var(--sky-soft);color:#40789C}
+.mini-time{margin-left:auto;font-size:9.5px;color:#A79D8F}
+.mini-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:3px}
+.mini-cal span{height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#7B7163;position:relative;font-family:var(--s-body)}
+.mini-cal span.wd{font-size:8.5px;color:#A79D8F;height:16px}
+.mini-cal span.today{color:var(--s-accent-text,var(--mint-deep));font-weight:700;box-shadow:inset 0 0 0 1.5px #BFE4D7}
+.mini-cal span.on{background:var(--s-accent,var(--mint));color:#fff;font-weight:700}
+.mini-cal span .dot{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:3.5px;height:3.5px;border-radius:50%;background:#E7A04A}
+.mini-cal span.on .dot{background:#FFE9A8}
+.mini-capture{margin-top:8px;border-radius:13px;background:#FFF8EC;border:1.5px dashed var(--line-strong);padding:8px 9px}
+.mini-capture-t{display:flex;align-items:center;gap:6px;font-size:11px;color:#7B7163}
+.mini-capture-t b{font-size:12.5px;color:#3A342C}
+.mini-capture-box{margin-top:5px;background:#FFFDF8;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;font-size:10.5px;color:#A59B8D;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mini-capture-box .send{padding:2px 8px;border-radius:7px;background:var(--s-accent,var(--mint));color:#fff;font-size:10px;font-weight:700;flex:none}
+.mini-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 11px;border-top:1.5px solid var(--line);background:#FFFDF8;font-size:9.5px;color:#A2988A}
+.mini-foot b{color:#7B7163;font-weight:600}
+
+.specimen{display:grid;grid-template-columns:1.1fr 1.4fr .9fr;gap:10px;background:var(--paper-2);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;position:relative;z-index:1}
+@media (max-width:520px){.specimen{grid-template-columns:1fr}}
+.spec-item span{display:block;font-size:10px;color:var(--muted);letter-spacing:.08em;margin-bottom:3px}
+.spec-item .big{font-family:var(--s-display);font-weight:var(--s-display-weight,400);font-size:21px;line-height:1.35;color:#3A342C;letter-spacing:.01em}
+.spec-item .mid{font-family:var(--s-display);font-weight:var(--s-display-weight,400);font-size:14px;line-height:1.5;color:#3A342C}
+.spec-item .body{font-family:var(--s-body);font-size:12px;line-height:1.75;color:var(--ink-2)}
+.spec-item .body b{font-weight:700;color:var(--ink)}
+
+/* comparison table */
+.compare{margin-top:26px;background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:20px 22px;box-shadow:0 3px 0 rgba(120,96,62,.08)}
+.compare h2{margin:0 0 12px;font-family:var(--display);font-weight:400;font-size:26px;color:#3A342C;letter-spacing:.02em}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:760px;font-size:12.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1.5px dashed var(--line);vertical-align:top;line-height:1.7}
+th{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+td b{color:var(--mint-deep)}
+tr:last-child td{border-bottom:none}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line-strong);display:inline-block}
+.dots i.on{background:var(--mint)}
+.dots.warm i.on{background:var(--peach)}
+.rec-box{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+.rec-item{flex:1;min-width:260px;background:var(--paper-2);border:1.5px solid var(--line);border-radius:16px;padding:13px 15px}
+.rec-item h3{margin:0 0 5px;font-family:var(--display);font-weight:400;font-size:18px;color:#3A342C;letter-spacing:.02em}
+.rec-item p{margin:0;font-size:12px;color:var(--ink-2);line-height:1.8}
+.rec-item code{font-family:var(--mono);font-size:11px;background:#F1E7D6;padding:1px 5px;border-radius:5px;color:#6B5E4B}
+
+.notes{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.notes{grid-template-columns:1fr}}
+.note-card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 3px 0 rgba(120,96,62,.06)}
+.note-card h4{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:17px;color:#3A342C;letter-spacing:.02em}
+.note-card p,.note-card li{font-size:12px;color:var(--ink-2);line-height:1.85;margin:0}
+.note-card ul{margin:0;padding-left:16px}
+.note-card code{font-family:var(--mono);font-size:11px;background:#F1E7D6;padding:1px 5px;border-radius:5px;color:#6B5E4B}
+footer{margin-top:26px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.9}
+
+/* 每个方案的字体变量 */
+.scheme-a{--s-display:"ZCOOL KuaiLe","ChillRound","Microsoft YaHei UI",sans-serif;--s-body:"ChillRound","Microsoft YaHei UI",sans-serif;--s-display-weight:400;--scheme-tint:#DDF2EA;--scheme-accent:#3E9B82;--scheme-accent-text:#2E7F69;--s-accent:#3E9B82;--s-accent-shadow:#2A7762}
+.scheme-b{--s-display:"ZCOOL QingKe HuangYou","ChillRound","Microsoft YaHei UI",sans-serif;--s-body:"ChillRound","Microsoft YaHei UI",sans-serif;--s-display-weight:400;--scheme-tint:#FFE9D8;--scheme-accent:#E98F58;--scheme-accent-text:#A9541F;--s-accent:#E98F58;--s-accent-shadow:#C87543}
+.scheme-c{--s-display:"ChillRound","Microsoft YaHei UI",sans-serif;--s-body:"ChillRound","Microsoft YaHei UI",sans-serif;--s-display-weight:700;--scheme-tint:#E3F3FC;--scheme-accent:#5D9CC7;--scheme-accent-text:#3C769E;--s-accent:#5D9CC7;--s-accent-shadow:#4A85AE}
+.scheme-d{--s-display:"Smiley Sans","ChillRound","Microsoft YaHei UI",sans-serif;--s-body:"ChillRound","Microsoft YaHei UI",sans-serif;--s-display-weight:400;--scheme-tint:#FFF3D6;--scheme-accent:#D9A53C;--scheme-accent-text:#8C6517;--s-accent:#E2B04A;--s-accent-shadow:#BD8E30}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow"><i></i>小待办 · 字体对比 · 用户已选定方案 A</span>
+      <h1>可爱一点，但别吵 —— <em>4 套中文字体方案</em></h1>
+      <p>同一组小窗待办界面、同一段中文文案，分别用 4 套字体方案渲染。目标：<b>卡通可爱、圆润软萌，但仍保持小而轻、低侵入、信息一眼可读</b>。所有字体均为 SIL OFL 1.1 开源字体，已转为 WOFF2 放在本页同目录，离线可直接打开。</p>
+    </div>
+    <div class="hero-meta">
+      <span class="pill"><b>4</b> 套方案</span>
+      <span class="pill">全部 <b>SIL OFL 1.1</b></span>
+      <span class="pill"><b>离线</b> WOFF2 同目录加载</span>
+      <span class="pill">默认小窗 <b>448 × 620</b></span>
+    </div>
+  </header>
+
+  <section class="verdict" id="verdict"></section>
+
+  <section class="grid" id="schemes"></section>
+
+  <section class="compare">
+    <h2>横向对比与推荐</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>方案</th><th>卡通可爱度</th><th>标题表现</th><th>正文可读性（小字号）</th><th>整体气质</th><th>建议用途</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A · 快乐手账<br><span style="font-weight:400;color:var(--muted);font-size:11px">快乐体 + 寒蝉圆体</span></td>
+            <td><span class="dots warm"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td>
+            <td>手绘感最强，字头圆润、笔画有轻微高低错落，像手账标题；<b>很抓眼</b></td>
+            <td>正文交给寒蝉圆体，圆润清晰；标题在 13–14px 仍可辨认</td>
+            <td>手账、贴纸、软萌、有温度；最像「可爱小工具」</td>
+            <td><b>最终采用</b>（用户已选定；标题 + 日期数字用快乐体，正文/控件用寒蝉圆体）</td>
+          </tr>
+          <tr>
+            <td>B · 奶油软糖<br><span style="font-weight:400;color:var(--muted);font-size:11px">黄油体 + 寒蝉圆体</span></td>
+            <td><span class="dots warm"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td>
+            <td>粗壮圆胖、像奶油挤出来的字，识别度高；但笔画偏厚偏重</td>
+            <td>正文同寒蝉圆体；标题在小卡片中略显「喧宾夺主」</td>
+            <td>复古卡通、糖果包装、圆滚滚；可爱但更「重」</td>
+            <td>适合做 LOGO/启动页/大标题；若想要更软糖感可切换此方案</td>
+          </tr>
+          <tr>
+            <td>C · 全圆软萌<br><span style="font-weight:400;color:var(--muted);font-size:11px">寒蝉圆体（全部）</span></td>
+            <td><span class="dots warm"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td>
+            <td>统一圆体、干净整齐，靠字号和粗细区分层级，个性最弱</td>
+            <td><b>最佳</b>：全界面一套圆体，正文小字号最稳定耐看</td>
+            <td>温柔、软糯、安静；低侵入但不够「卡通」</td>
+            <td>备选：若担心标题字体太跳，可退回全圆体，仅保留圆角与配色</td>
+          </tr>
+          <tr>
+            <td>D · 轻快斜体<br><span style="font-weight:400;color:var(--muted);font-size:11px">得意黑 + 寒蝉圆体</span></td>
+            <td><span class="dots warm"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td>
+            <td>紧凑倾斜、动感潮流，有速度感；偏「酷」而不是「萌」</td>
+            <td>正文同寒蝉圆体；标题倾斜在中文小字号下略跳</td>
+            <td>年轻、潮、轻快；适合运动/效率类，不适合软萌手账感</td>
+            <td>不推荐作为默认；如需更活泼的营销物料可局部使用</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rec-box">
+      <div class="rec-item">
+        <h3>最终结论（已选定）：方案 A「快乐手账」</h3>
+        <p><b>标题/日期/强调用站酷快乐体 + 正文与控件用寒蝉圆体。</b>快乐体的手绘不规则感最能传达「卡通可爱的小待办」，同时只出现在标题、日期数字、空状态大标题与品牌名上，不干扰正文阅读；寒蝉圆体作为正文如软糖般圆润、字形结构稳定，13–14px 长文本也清晰。整体像一本奶油色手账小工具，而不是儿童玩具。</p>
+      </div>
+      <div class="rec-item">
+        <h3>字体层级映射（原型实际使用）</h3>
+        <p>品牌名 / 卡片标题 / 编辑区标题 / 日历月份与日期数字 / 空状态标题 / 设置页大标题 → <code>ZCOOL KuaiLe</code>（站酷快乐体）。<br>正文、摘要、按钮、标签、表单、提示、托盘菜单、设置说明 → <code>ChillRound</code>（寒蝉圆体），回退 <code>Microsoft YaHei UI / PingFang SC</code>。</p>
+      </div>
+      <div class="rec-item">
+        <h3>为什么不用可爱字体做正文？</h3>
+        <p>快乐体的笔画粗细与字面大小有手绘起伏，做正文会在小窗里显得跳、降低扫读效率；黄油体作为正文偏重偏挤；得意黑倾斜不适合长读。圆体正文兼顾「圆润可爱」与「读得快」，符合小而轻、低侵入的产品气质。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="note-card">
+      <h4>离线加载方式</h4>
+      <p>4 个字体均已转换为 WOFF2 并放在本页同目录：<code>zcool-kuaile.woff2</code>、<code>zcool-huangyou.woff2</code>、<code>chillround.woff2</code>、<code>smiley-sans.woff2</code>，本页通过 <code>@font-face</code> 相对路径加载（无外部 CDN / 网络请求，<code>file://</code> 实测可加载）。<code>prototype.html</code> 则将方案 A 所需的快乐体与寒蝉圆体以 <b>data URI 内嵌</b>，单个 HTML 文件即可离线打开，换目录也不丢字体；字体缺失时自动回退到微软雅黑 / 系统字体，界面不破版。</p>
+    </div>
+    <div class="note-card">
+      <h4>来源与许可</h4>
+      <ul>
+        <li>站酷快乐体 ZCOOL KuaiLe — 站酷（Google Fonts 收录），SIL OFL 1.1</li>
+        <li>站酷庆科黄油体 ZCOOL QingKe HuangYou — 站酷（Google Fonts 收录），SIL OFL 1.1</li>
+        <li>寒蝉圆体 ChillRoundM v1.805 — ChillType / Warren2060，SIL OFL 1.1</li>
+        <li>得意黑 Smiley Sans v2.0.1 — atelier-anchor，SIL OFL 1.1</li>
+      </ul>
+      <p style="margin-top:6px">完整许可文本见同目录 <code>font-licenses.txt</code>。</p>
+    </div>
+    <div class="note-card">
+      <h4>设计原则：可爱但克制</h4>
+      <ul>
+        <li>可爱只放在「看得见的标题」：标题、日期数字、空状态插画与品牌名。</li>
+        <li>信息区保持安静：正文圆体、暖棕文字、低对比描边、柔和薄荷绿主色。</li>
+        <li>拒绝 emoji 图标与花哨动效；圆角、贴纸描边、奶油配色 + 手绘小插画即可传达气质。</li>
+        <li>小窗默认 448 × 620，标题字体不放大到侵占列表空间。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    小待办 · 字体方案对比 · 2026-12-23 · 本页为离线评审稿，所有字体与示例数据均内置于同目录，无外部网络依赖。<br>
+    打开方式：直接双击本文件（或拖入 Chrome / Edge）；本页字体文件需与本文件同目录。方案 A 已选定并应用到 prototype.html。
+  </footer>
+</div>
+
+<script>
+(function(){
+  var MASCOT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="#fff" opacity=".22"/><circle cx="9.2" cy="10.6" r="1.05" fill="#fff"/><circle cx="14.8" cy="10.6" r="1.05" fill="#fff"/><path d="M9.4 14c.7.85 1.6 1.25 2.6 1.25s1.9-.4 2.6-1.25" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="6.8" cy="13" r="1.1" fill="#FFD9C4" opacity=".9"/><circle cx="17.2" cy="13" r="1.1" fill="#FFD9C4" opacity=".9"/></svg>';
+  var ICONS = {
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-3.5-3.5"/></svg>',
+    cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+    gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.1"/><circle cx="9" cy="17" r="2.1"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" fill="currentColor" fill-opacity=".16"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.3 4.3L19 7"/></svg>',
+    calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>'
+  };
+  var SCHEMES = [
+    {
+      id:'A', cls:'scheme-a', name:'快乐手账', letter:'A', rec:true,
+      sub:'手绘涂鸦感 · 最有温度的可爱',
+      display:'站酷快乐体 ZCOOL KuaiLe（Regular）',
+      body:'寒蝉圆体 ChillRoundM（Regular）',
+      source:'站酷 ZCOOL / Google Fonts；ChillType（Warren2060）',
+      license:'SIL Open Font License 1.1',
+      tags:['手绘手账','软萌活泼','低侵入'],
+      note:'<span class="pro">优点：</span>手写感圆润笔画 + 轻微错落，标题与日期数字一眼就有「可爱手账」气质；只用于标题/数字，正文交给寒蝉圆体，保持干净可读。<span class="con">注意：</span>快乐体笔画有手绘起伏，不适合长正文或密集小字。',
+      tint:'#DDF2EA', accent:'#3E9B82'
+    },
+    {
+      id:'B', cls:'scheme-b', name:'奶油软糖', letter:'B', rec:false,
+      sub:'圆胖厚实 · 像奶油字一样软糖感',
+      display:'站酷庆科黄油体 ZCOOL QingKe HuangYou（Regular）',
+      body:'寒蝉圆体 ChillRoundM（Regular）',
+      source:'站酷 ZCOOL / Google Fonts；ChillType（Warren2060）',
+      license:'SIL Open Font License 1.1',
+      tags:['圆滚滚','复古卡通','识别度高'],
+      note:'<span class="pro">优点：</span>笔画粗壮圆胖、识别度高，很卡通，做 LOGO 或大标题非常讨喜。<span class="con">注意：</span>字形偏厚偏重，在小卡片标题里容易压过正文，整体更「重」一些。',
+      tint:'#FFE9D8', accent:'#E98F58'
+    },
+    {
+      id:'C', cls:'scheme-c', name:'全圆软萌', letter:'C', rec:false,
+      sub:'统一圆体 · 最安静耐看',
+      display:'寒蝉圆体 ChillRoundM（标题加粗）',
+      body:'寒蝉圆体 ChillRoundM（Regular）',
+      source:'ChillType（Warren2060）',
+      license:'SIL Open Font License 1.1',
+      tags:['软糯圆体','统一克制','可读性最好'],
+      note:'<span class="pro">优点：</span>全界面一套圆体，层级靠字号和粗细区分，正文小字号最稳定，整体软糯安静。<span class="con">注意：</span>卡通个性最弱，更像「圆润版效率工具」，可爱度不足。',
+      tint:'#E3F3FC', accent:'#5D9CC7'
+    },
+    {
+      id:'D', cls:'scheme-d', name:'轻快斜体', letter:'D', rec:false,
+      sub:'动感倾斜 · 偏潮酷而非软萌',
+      display:'得意黑 Smiley Sans Oblique（v2.0.1）',
+      body:'寒蝉圆体 ChillRoundM（Regular）',
+      source:'atelier-anchor / GitHub',
+      license:'SIL Open Font License 1.1',
+      tags:['年轻潮流','紧凑动感','有速度感'],
+      note:'<span class="pro">优点：</span>紧凑、带倾斜动势，年轻有活力，适合强调和营销物料。<span class="con">注意：</span>气质偏「酷」而不是「萌」；中文倾斜在小字号下略显跳，和低侵入的手账工具气质不太合。',
+      tint:'#FFF3D6', accent:'#D9A53C'
+    }
+  ];
+
+  function previewHTML(){
+    return '' +
+    '<div class="mini">' +
+      '<div class="mini-title">' +
+        '<span class="mini-logo">' + MASCOT + '</span>' +
+        '<span class="mini-name d">小待办<small>轻量待办</small></span>' +
+        '<span class="mini-quick d">＋ 快速新建</span>' +
+        '<span class="mini-dots"><i></i><i></i><i></i></span>' +
+      '</div>' +
+      '<div class="mini-body">' +
+        '<div class="mini-top">' +
+          '<div class="mini-tabs"><span class="mini-tab on">全部 <b>6</b></span><span class="mini-tab">置顶 <b>1</b></span><span class="mini-tab">已完成 <b>2</b></span></div>' +
+          '<span class="mini-ico">' + ICONS.cal + '</span>' +
+          '<span class="mini-ico">' + ICONS.gear + '</span>' +
+        '</div>' +
+        '<div class="mini-searchrow">' +
+          '<div class="mini-search">' + ICONS.search + '<span>搜索</span></div>' +
+          '<span class="mini-new d">＋ 新建</span>' +
+        '</div>' +
+        '<div class="mini-tags">' +
+          '<span class="mini-tag"><i style="background:#5B9E86"></i>工作 2</span>' +
+          '<span class="mini-tag"><i style="background:#E7A04A"></i>生活 2</span>' +
+          '<span class="mini-tag on"><i style="background:#7FB6D9"></i>采购 1</span>' +
+          '<span class="mini-tag"><i style="background:#AD99DD"></i>阅读 1</span>' +
+        '</div>' +
+        '<div class="mini-sect">' + ICONS.pin + ' 置顶</div>' +
+        '<div class="mini-card sel">' +
+          '<span class="mini-check"></span>' +
+          '<div class="mini-cmain">' +
+            '<div class="mini-ctop"><span class="mini-title-t d">整理本周工作周报</span><span class="mini-pin">' + ICONS.pin + '</span></div>' +
+            '<div class="mini-ex">把本周完成的事项和下周计划梳理一遍，同步更新到共享文档…</div>' +
+            '<div class="mini-meta"><span class="mini-chip date">' + ICONS.calendar + '今天</span><span class="mini-chip tag">工作</span><span class="mini-time">09:41</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mini-sect" style="margin-top:7px">待办</div>' +
+        '<div class="mini-card">' +
+          '<span class="mini-check on">' + ICONS.check + '</span>' +
+          '<div class="mini-cmain">' +
+            '<div class="mini-ctop"><span class="mini-title-t d">买咖啡豆和燕麦奶</span></div>' +
+            '<div class="mini-ex">周末顺路去超市：咖啡豆、燕麦奶两盒、全麦面包。</div>' +
+            '<div class="mini-meta"><span class="mini-chip date">' + ICONS.calendar + '明天</span><span class="mini-chip tag b">采购</span><span class="mini-time">昨天</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mini-cal" aria-hidden="true">' +
+          '<span class="wd">一</span><span class="wd">二</span><span class="wd">三</span><span class="wd">四</span><span class="wd">五</span><span class="wd">六</span><span class="wd">日</span>' +
+          '<span>21</span><span>22</span><span class="today on d">23<i class="dot"></i></span><span class="d">24<i class="dot"></i></span><span class="d">25<i class="dot"></i></span><span>26</span><span>27</span>' +
+        '</div>' +
+        '<div class="mini-capture">' +
+          '<div class="mini-capture-t"><b class="d">快速新建</b><span>记下要做的事…</span></div>' +
+          '<div class="mini-capture-box"><span>输入内容后按 Ctrl+Enter 保存，Esc 取消</span><span class="send">保存</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mini-foot"><span>小待办</span><span><b>已保存</b></span></div>' +
+    '</div>';
+  }
+
+  function specimenHTML(){
+    return '<div class="specimen">' +
+      '<div class="spec-item"><span>标题 / 卡片标题</span><div class="big">整理本周工作周报</div></div>' +
+      '<div class="spec-item"><span>正文 / 摘要</span><div class="body">把本周完成的事项和下周计划梳理一遍，<b>同步更新到共享文档</b>；周五下班前发出，不提醒、不打扰。</div></div>' +
+      '<div class="spec-item"><span>日期 / 数字 / 强调</span><div class="mid">12月23日 · 今天</div><div class="mid" style="font-size:12px;opacity:.85">08:30 · 6 条待办 · 1/5 标签</div></div>' +
+    '</div>';
+  }
+
+  function schemeHTML(s){
+    return '<article class="scheme ' + s.cls + (s.rec ? ' rec' : '') + '">' +
+      '<div class="scheme-head">' +
+        '<div class="scheme-id">' +
+          '<span class="scheme-letter">' + s.letter + '</span>' +
+          '<div><h2>' + s.name + '</h2><div class="sub">' + s.sub + '</div></div>' +
+        '</div>' +
+        (s.rec ? '<span class="rec-pill">★ 用户已选定</span>' : '') +
+      '</div>' +
+      '<div class="tagline">' + s.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' +
+      '<dl class="scheme-meta">' +
+        '<div><dt>标题字体</dt><dd><b>' + s.display + '</b></dd></div>' +
+        '<div><dt>正文字体</dt><dd>' + s.body + '</dd></div>' +
+        '<div><dt>来源</dt><dd>' + s.source + '</dd></div>' +
+        '<div><dt>许可</dt><dd>' + s.license + '（可免费商用 / 内嵌 / 随包分发）</dd></div>' +
+      '</dl>' +
+      '<div class="mini-wrap">' + previewHTML() + '</div>' +
+      specimenHTML() +
+      '<p class="scheme-note">' + s.note + '</p>' +
+    '</article>';
+  }
+
+  var schemesEl = document.getElementById('schemes');
+  schemesEl.innerHTML = SCHEMES.map(schemeHTML).join('');
+
+  document.getElementById('verdict').innerHTML =
+    '<span class="badge">已选定 A · 快乐手账</span>' +
+    '<div class="verdict-text"><b>用户已选定：方案 A「快乐手账」。</b><span class="hl">站酷快乐体（标题 / 日期数字 / 品牌名）+ 寒蝉圆体（正文 / 按钮 / 说明）</span> 已全面应用到 <b>prototype.html</b>，作为默认「可爱字体」；设置页新增「字体」设置，可在「可爱字体（快乐手账）」与「系统字体」之间即时切换并记住选择。</div>';
+
+  // 字体加载后标记（便于离线自检，不依赖外部网络）
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){
+      var names = ['ZCOOL KuaiLe','ZCOOL QingKe HuangYou','ChillRound','Smiley Sans'];
+      var ok = names.filter(function(n){ try { return document.fonts.check('16px "' + n + '"'); } catch(e){ return false; } });
+      document.documentElement.setAttribute('data-fonts', ok.join(','));
+    });
+  }
+})();
+</script>
+</body>
+</html>

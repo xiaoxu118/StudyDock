@@ -1,0 +1,307 @@
+@font-face {
+  font-family: "ZCOOL KuaiLe";
+  src: url("../assets/fonts/zcool-kuaile.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "ChillRound";
+  src: url("../assets/fonts/chillround.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --ink: #3D3A35;
+  --ink-2: #5E574E;
+  --muted: #958B7E;
+  --faint: #B4A999;
+  --line: #EFE2CE;
+  --line-strong: #E2D1B8;
+  --paper: #FFFDF8;
+  --paper-2: #FBF6EC;
+  --paper-3: #F5ECDD;
+  --accent: #3E9B82;
+  --accent-strong: #2E7F69;
+  --accent-soft: #DDF2EA;
+  --accent-softer: #EEF9F4;
+  --mint: #3E9B82;
+  --mint-soft: #DDF2EA;
+  --mint-softer: #EEF9F4;
+  --mint-deep: #2E7F69;
+  --amber: #E39A3B;
+  --amber-soft: #FFF0D6;
+  --danger: #E0655E;
+  --danger-soft: #FDE6E2;
+  --stage: #F5EDE0;
+  --font-body: "ChillRound", "Microsoft YaHei UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "ZCOOL KuaiLe", "ChillRound", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --font: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(62, 155, 130, 0.55);
+  outline-offset: 2px;
+}
+::selection {
+  background: rgba(62, 155, 130, 0.18);
+}
+mark {
+  background: #FFE58A;
+  border-radius: 4px;
+  padding: 0 2px;
+  color: inherit;
+}
+
+.ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.ic svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  stroke-width: 2;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- 3D sticker buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 0.12s, background 0.15s, box-shadow 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.btn .ic {
+  width: 14px;
+  height: 14px;
+}
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--accent-strong);
+}
+.btn.primary:hover {
+  background: #49A98F;
+  box-shadow: 0 4px 0 var(--accent-strong);
+  transform: translateY(-1px);
+}
+.btn.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--accent-strong);
+}
+.btn.ghost {
+  background: #FFFDF8;
+  border: 1.5px solid var(--line-strong);
+  color: #5E574E;
+  box-shadow: 0 2.5px 0 rgba(120, 96, 62, 0.14);
+}
+.btn.ghost:hover {
+  background: #FFF8EC;
+  border-color: #D9C5A6;
+  box-shadow: 0 3.5px 0 rgba(120, 96, 62, 0.14);
+  transform: translateY(-1px);
+}
+.btn.ghost:active {
+  transform: translateY(2px);
+  box-shadow: 0 0.5px 0 rgba(120, 96, 62, 0.14);
+}
+.btn.danger-solid {
+  background: #E0655E;
+  color: #fff;
+  box-shadow: 0 3px 0 #BE4E48;
+}
+.btn.danger-solid:hover {
+  background: #E87A73;
+  box-shadow: 0 4px 0 #BE4E48;
+  transform: translateY(-1px);
+}
+.btn.sm {
+  height: 30px;
+  padding: 0 11px;
+  font-size: 12px;
+  border-radius: 11px;
+}
+
+.field-error {
+  font-size: 11.5px;
+  color: var(--danger);
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+/* ---------- scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 120, 82, 0.25);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 120, 82, 0.4);
+  background-clip: content-box;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- system font mode ---------- */
+html[data-font="system"] {
+  --font-body: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font: var(--font-body);
+}
+html[data-font="system"] .app-name {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .card-title {
+  font-weight: 650;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+html[data-font="system"] .editor-title {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+html[data-font="system"] .empty h3 {
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .cal-head h1 {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .cal-month-label {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .cal-cell {
+  font-weight: 600;
+  font-size: 14px;
+}
+html[data-font="system"] .cal-cell.today,
+html[data-font="system"] .cal-cell.sel {
+  font-weight: 700;
+}
+html[data-font="system"] .cal-day-title strong,
+html[data-font="system"] .cal-undated-head strong {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .dp-month {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .dp-cell {
+  font-weight: 600;
+  font-size: 12.5px;
+}
+html[data-font="system"] .settings-head h1 {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .dialog-panel h3 {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .capture-title strong {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .tm-name {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .tray-rest-top strong {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .editor-empty h3 {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+html[data-font="system"] .cal-day-title,
+html[data-font="system"] .cal-day-title strong {
+  line-height: 1.45;
+}

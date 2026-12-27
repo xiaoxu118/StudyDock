@@ -1,0 +1,22 @@
+{
+  "name": "studydock-e2e-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "StudyDock 小待办 v1 独立验收自动化测试（Node + playwright-core）",
+  "scripts": {
+    "e2e": "node run-e2e.cjs",
+    "e2e:list": "node run-e2e.cjs --list",
+    "check-syntax": "node check-syntax.cjs",
+    "e2e:01": "node e2e/01-launch-ui.test.cjs",
+    "e2e:02": "node e2e/02-notes-crud.test.cjs",
+    "e2e:03": "node e2e/03-tags-search.test.cjs",
+    "e2e:04": "node e2e/04-calendar.test.cjs",
+    "e2e:05": "node e2e/05-quick-pin.test.cjs",
+    "e2e:06": "node e2e/06-tray-close.test.cjs",
+    "e2e:07": "node e2e/07-settings-quit.test.cjs",
+    "e2e:08": "node e2e/08-visual-screenshots.test.cjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

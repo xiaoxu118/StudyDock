@@ -1,0 +1,61 @@
+{
+  "name": "xiaodaiban",
+  "productName": "小待办",
+  "version": "1.0.0",
+  "description": "小待办 - 轻量待办与日历桌面应用",
+  "main": "electron/main.js",
+  "private": true,
+  "author": "StudyDock",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "make-icons": "node scripts/make-icons.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.studydock.app",
+    "productName": "小待办",
+    "artifactName": "XiaoDaiBan-${version}-Setup.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/assets/icons/app.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "小待办",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.1.0",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.56.1"
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-font="cute">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>快速新建</title>
+<link rel="icon" href="assets/icons/app.png">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/quick.css">
+</head>
+<body>
+<div id="quickRoot">
+  <div class="capture-panel" id="quickPanel" role="dialog" aria-modal="true" aria-label="快速新建">
+    <div class="capture-head">
+      <div class="capture-title">
+        <span class="capture-mark"><span class="ic" data-ic="note"></span></span>
+        <strong>快速新建</strong>
+      </div>
+    </div>
+    <textarea class="capture-input" id="quickBody" placeholder="记下要做的事…" spellcheck="false" aria-label="待办内容"></textarea>
+    <div class="capture-error" id="quickError" hidden></div>
+    <div class="capture-tags">
+      <span class="capture-tags-label">标签</span>
+      <div class="capture-tags-body">
+        <div class="chip-wrap" id="quickTagList"></div>
+        <button class="pick-chip dashed" id="quickNewTagBtn" type="button"><span class="ic" data-ic="plus"></span><span>新建标签</span></button>
+        <div class="quick-newtag-row" id="quickNewTagRow" hidden>
+          <input id="quickNewTagInput" placeholder="新标签名" autocomplete="off" aria-label="新标签名">
+          <button class="btn primary sm" id="quickNewTagCreate" type="button">添加</button>
+        </div>
+        <div class="quick-tag-error" id="quickTagError" hidden></div>
+      </div>
+      <span class="quick-tag-count" id="quickTagCount">0/5</span>
+    </div>
+    <div class="capture-foot">
+      <div class="capture-actions">
+        <button class="btn ghost" id="quickCancel" type="button">取消</button>
+        <button class="btn primary" id="quickSave" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/quick.js"></script>
+</body>
+</html>
